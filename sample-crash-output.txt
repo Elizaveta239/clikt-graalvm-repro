@@ -1,0 +1,379 @@
+^DAllocating...
+
+[ [ SegfaultHandler caught a segfault in thread 0x0000000131604a40 ] ]
+siginfo: si_signo: 10, si_code: 1, si_addr: 0x0000000280000060 (heapBase + 96)
+
+General purpose register values:
+  R0  0x000000028052c570 points into the image heap (writable references)
+  R1  0x0000000280000000 is the heap base
+  R2  0x000000028052c630 points into the image heap (writable references)
+  R3  0x0000000280635c40 points into the image heap (writable references)
+    is an object of type com.oracle.svm.core.genscavenge.GreyToBlackObjectVisitor
+  R4  0x0000000280635c60 points into the image heap (writable references)
+    is an object of type com.oracle.svm.core.hub.DynamicHubSupport
+  R5  0x0000000280545d30 points into the image heap (writable references)
+    is an object of type com.oracle.svm.core.genscavenge.Space
+  R6  0x000000028053d4b8 points into the image heap (writable references)
+    is an object of type com.oracle.svm.core.genscavenge.GCAccounting
+  R7  0x00000000e0e0e0e4 is an unknown value
+  R8  0x0000000000000000 
+  R9  0x000021ba24f707a7 is an unknown value
+  R10 0x0000000280545810 points into the image heap (writable references)
+    is an object of type [Lcom.oracle.svm.core.genscavenge.Space; with length 15: 0x000a9186 0x000a917e 0x000a9176 0x000a916e ...
+  R11 0x000000028052f510 points into the image heap (writable references)
+    is an object of type com.oracle.svm.core.genscavenge.AdaptiveCollectionPolicy
+  R12 0x00000002805494e0 points into the image heap (writable references)
+    is an object of type com.oracle.svm.core.genscavenge.GCImpl
+  R13 0xfffffffffff80000 is an unknown value
+  R14 0x000000028031f6c8 points into the image heap (read-only references)
+    is an object of type com.oracle.svm.core.genscavenge.ImageHeapInfo
+  R15 0x00000002807aef98 points into the image heap (read-only huge)
+    is an object of type [B with length 1049064: 0xc1 0x28 0x51 0xca 0x33 0x04 0x00 0x90 ...
+  R16 0x000000028052ee08 points into the image heap (writable references)
+    is an object of type [Ljava.util.concurrent.ConcurrentHashMap$Node; with length 64: 0x00000000 0x00000000 0x00000000 0x00000000 ...
+  R17 0x00000000a0000802 is an unknown value
+  R18 0x0000000000000000 
+  R19 0x0000000280900000 points into aligned chunk 0x0000000280900000 (E)
+  R20 0x0000000000000001 is an unknown value
+  R21 0x0000000280545cf0 points into the image heap (writable references)
+    is an object of type com.oracle.svm.core.genscavenge.Space
+  R22 0x0000000000000018 is an unknown value
+  R23 0x0000000000000018 is an unknown value
+  R24 0x0000000000000018 is an unknown value
+  R25 0x0000000283900000 points into aligned chunk 0x0000000283900000 (S1-T)
+  R26 0x0000000283900ae0 points into aligned chunk 0x0000000283900000 (S1-T)
+    is an object of type java.util.concurrent.ConcurrentHashMap$Node
+  R27 0x0000000280000000 is the heap base
+  R28 0x0000000131604a40 is a thread
+  R29 0x000000016f67af40 points into the stack for thread 0x0000000131604a40
+  R30 0x000000000000020c is an unknown value
+  SP  0x000000016f67a220 points into the stack for thread 0x0000000131604a40
+  PC  0x0000000100907568 points into AOT compiled code com.oracle.svm.core.genscavenge.remset.AlignedChunkRememberedSet.walkObjects(AlignedChunkRememberedSet.java)
+  
+Printing instructions (ip=0x0000000100907568):
+  0x0000000100907468: 0xe2 0x8f 0x00 0xf9 0xe3 0x47 0x00 0xf9 0x04 0xc0 0x20 0x91 0x21 0x00 0x04 0xcb
+  0x0000000100907478: 0x25 0xfc 0x49 0xd3 0xa6 0xc0 0x10 0x91 0x06 0x68 0xe6 0x38 0xdf 0x04 0x00 0x71
+  0x0000000100907488: 0x0a 0x2b 0x03 0x54 0xa0 0xd8 0x77 0xd3 0xe5 0x03 0x06 0x4b 0x00 0x4c 0x25 0xcb
+  0x0000000100907498: 0x00 0x00 0x04 0x8b 0x21 0xd8 0x77 0x92 0x21 0x00 0x04 0x8b 0x1f 0x00 0x01 0xeb
+  0x00000001009074a8: 0xe3 0xf5 0x02 0x54 0x84 0x71 0x8d 0x52 0x84 0x01 0xa0 0x72 0x64 0x0f 0x04 0x8b
+  0x00000001009074b8: 0xe4 0x43 0x00 0xf9 0xc5 0x74 0x91 0x52 0x45 0x01 0xa0 0x72 0x65 0x0f 0x05 0x8b
+  0x00000001009074c8: 0xe5 0x3f 0x00 0xf9 0xe6 0x52 0x8f 0x52 0x46 0x01 0xa0 0x72 0x66 0x0f 0x06 0x8b
+  0x00000001009074d8: 0xe6 0x3b 0x00 0xf9 0x87 0x1c 0x9c 0xd2 0x07 0x1c 0xbc 0xf2 0x4a 0x60 0x91 0x52
+  0x00000001009074e8: 0x4a 0x01 0xa0 0x72 0x6a 0x0f 0x0a 0x8b 0xea 0x37 0x00 0xf9 0x4b 0xd4 0x8b 0x52
+  0x00000001009074f8: 0x4b 0x01 0xa0 0x72 0x6b 0x0f 0x0b 0x8b 0xeb 0x33 0x00 0xf9 0x8c 0x53 0x92 0x52
+  0x0000000100907508: 0x4c 0x01 0xa0 0x72 0x6c 0x0f 0x0c 0x8b 0xec 0x2f 0x00 0xf9 0xed 0xb3 0x6d 0xb2
+  0x0000000100907518: 0x2e 0xdb 0x87 0x52 0xce 0x00 0xa0 0x72 0x6e 0x0f 0x0e 0x8b 0xee 0x2b 0x00 0xf9
+  0x0000000100907528: 0xe0 0x03 0x01 0xaa 0x1f 0x20 0x03 0xd5 0x1f 0x00 0x02 0xeb 0x22 0xf1 0x02 0x54
+  0x0000000100907538: 0x1f 0x00 0x1f 0xeb 0x60 0x03 0x80 0x9a 0xe0 0x27 0x00 0xf9 0x7f 0x00 0x1b 0xeb
+  0x0000000100907548: 0x40 0xf7 0x02 0x54 0x1f 0x00 0x1b 0xeb 0x40 0xf7 0x02 0x54 0x01 0x00 0x40 0xb9
+  0x0000000100907558: 0x21 0x7c 0x05 0x53 0xe1 0x03 0x01 0x2a 0x61 0x0f 0x01 0x8b 0xe1 0x23 0x00 0xf9
+> 0x0000000100907568: 0x2f 0x60 0x40 0xb9 0xff 0x05 0x00 0x71 0x00 0x56 0x02 0x54 0x1f 0x00 0x1b 0xeb
+  0x0000000100907578: 0xf0 0x03 0x80 0x9a 0xf0 0x87 0x00 0xf9 0x31 0x64 0x40 0xb9 0xf1 0x7b 0x00 0xf9
+  0x0000000100907588: 0xff 0x01 0x00 0x71 0xc0 0x01 0x00 0x54 0xff 0x05 0x00 0x71 0x80 0x01 0x00 0x54
+  0x0000000100907598: 0xff 0x09 0x00 0x71 0x80 0x9a 0x00 0x54 0xff 0x15 0x00 0x71 0x00 0x2d 0x01 0x54
+  0x00000001009075a8: 0xff 0x19 0x00 0x71 0x60 0xc3 0x01 0x54 0xff 0x0d 0x00 0x71 0x40 0xec 0x02 0x54
+  0x00000001009075b8: 0xff 0x11 0x00 0x71 0x40 0xec 0x02 0x54 0xa0 0x17 0x00 0x14 0x8f 0x04 0x40 0xb9
+  0x00000001009075c8: 0x33 0x6c 0x80 0xb9 0xcf 0x50 0x02 0x34 0xef 0x03 0x0f 0x2a 0x6f 0x0f 0x0f 0x8b
+  0x00000001009075d8: 0xff 0x01 0x1b 0xeb 0xef 0x03 0x8f 0x9a 0xef 0x01 0x13 0x8b 0xf3 0x09 0x40 0xb9
+  0x00000001009075e8: 0xef 0x21 0x00 0x91 0xef 0x11 0x00 0x91 0xf3 0xcd 0x33 0x8b 0xf3 0x77 0x00 0xf9
+  0x00000001009075f8: 0xe1 0x03 0x0f 0xaa 0x95 0x04 0x00 0x14 0x34 0x00 0x80 0xb9 0x35 0x04 0x40 0xb9
+  0x0000000100907608: 0xf5 0x83 0x00 0xf9 0x94 0x02 0x10 0x8b 0x21 0x20 0x00 0x91 0xe1 0x6f 0x00 0xf9
+  0x0000000100907618: 0xe2 0x03 0x1f 0x2a 0x1f 0x20 0x03 0xd5 0x57 0x7c 0x40 0x93 0xff 0x02 0x15 0xeb
+  0x0000000100907628: 0xea 0x90 0x00 0x54 0x97 0x02 0x40 0xb9 0xf7 0x03 0x17 0x2a 0x77 0x0f 0x17 0x8b
+  0x0000000100907638: 0xff 0x02 0x1b 0xeb 0xf7 0x03 0x97 0x9a 0x58 0x04 0x00 0x11 0x99 0x12 0x00 0x91
+  0x0000000100907648: 0xb7 0x1e 0x00 0xb4 0xf4 0x6b 0x00 0xf9 0xe2 0x17 0x01 0xb9 0xda 0x3d 0x40 0xb9
+  0x0000000100907658: 0xfa 0x03 0x1a 0x2a 0x7a 0x0f 0x1a 0x8b 0x5f 0x03 0x1b 0xeb 0xfa 0x03 0x9a 0x9a
+
+Top of stack (sp=0x000000016f67a220):
+  0x000000016f67a200: 0x000000016f67a290 0x00000002804d3098 0x000000016f67af40 0x00000001008ec388
+> 0x000000016f67a220: 0x000000028092e180 0x000000028060ca78 0x000000028063e620 0x000000028058fc60
+  0x000000016f67a240: 0x000000016f67af40 0x0000000280548c30 0x0000000280545cf0 0x0000000280900ec8
+  0x000000016f67a260: 0x0000000280000000 0x000000028052c570 0x000000028031f6c8 0x00000002805494e0
+  0x000000016f67a280: 0x000000028052f510 0x0000000280545810 0x000000028053d4b8 0x0000000280545d30
+  0x000000016f67a2a0: 0x0000000280635c60 0x0000000280635c40 0x000000028092e248 0x0000000280000000
+  0x000000016f67a2c0: 0x0000000000000038 0x0000000000000038 0x0000000000000018 0x0000000000000038
+  0x000000016f67a2e0: 0x0000000000000000 0x0000000280900000 0x0000000000000018 0x000000028052ed78
+  0x000000016f67a300: 0x0000000180548c30 0x000000028052ed74 0x00000000a0000802 0x00000001805494e0
+  0x000000016f67a320: 0x0000000280900000 0x000000028052ef10 0x0000000080545810 0x000000028052c630
+  0x000000016f67a340: 0x000000016f67af40 0x00000001008e4b9c 0x0000000000000018 0x0000000100000000
+  0x000000016f67a360: 0x0000000280900000 0x000000056f67a3b0 0x0000000280635c40 0x000000028050018d
+  0x000000016f67a380: 0x000000028052c230 0xfffffffd7fafffd8 0x0000000280500630 0x0000000280500030
+  0x000000016f67a3a0: 0x0000000280500830 0x0000000280500000 0x000000006f67af40 0x0000000280680000
+  0x000000016f67a3c0: 0x000000016f67af40 0x00000001008e4db8 0x0000000000000000 0x00000001008fdc44
+  0x000000016f67a3e0: 0x0000000280635c50 0x0000000280595bc8 0x00000002805494e0 0x000000028054b530
+  0x000000016f67a400: 0x000000016f67af40 0x00000001008e50a8 0x0000000000000000 0x0000000000000000
+
+VM thread locals for the failing thread 0x0000000131604a40:
+  0: JNIThreadLocalEnvironment.jniFunctions = (bytes) 0x000000028040c008
+  8: StackOverflowCheckImpl.stackBoundaryTL = (Word) 0x0000000000000001 (1)
+  16: Safepoint.safepointRequested = (int) 0x7ffecf93 (2147405715)
+  20: StatusSupport.statusTL = (int) 0x00000001 (1)
+  24: ThreadLocalAllocation.regularTLAB = (bytes) 
+    0x0000000131604a58: 0x0000000000000000 0x0000000000000000
+    0x0000000131604a68: 0x0000000000000000 0x0000000000000000
+  56: JavaFrameAnchors.lastAnchor = (Word) 0x0000000000000000 (0)
+  64: PlatformThreads.currentVThreadId = (long) 0x0000000000000001 (1)
+  72: PlatformThreads.currentThread = (Object) 0x000000028053da18
+    is an object of type java.lang.Thread
+  80: ActionOnExitSafepointSupport.returnIP = (Word) 0x0000000000000000 (0)
+  88: ActionOnExitSafepointSupport.returnSP = (Word) 0x0000000000000000 (0)
+  96: SubstrateDiagnostics.threadOnlyAttachedForCrashHandler = (bytes) 0x0000000000000000
+  104: ThreadLocalAllocation.allocatedBytes = (Word) 0x0000000002a5bbf8 (44415992)
+  112: VMThreads.IsolateTL = (Word) 0x0000000280000000 (10737418240)
+  120: VMThreads.OSThreadHandleTL = (Word) 0x00000001e7e82080 (8185716864)
+  128: VMThreads.OSThreadIdTL = (Word) 0x0000000000000103 (259)
+  136: VMThreads.StackBase = (Word) 0x000000016f67c000 (6164037632)
+  144: VMThreads.StackEnd = (Word) 0x000000016ee80000 (6155665408)
+  152: VMThreads.StartedByCurrentIsolate = (bytes) 0x0000000000000000
+  160: VMThreads.nextTL = (Word) 0x0000000000000000 (0)
+  168: VMThreads.unalignedIsolateThreadMemoryTL = (Word) 0x0000000131604a40 (5123361344)
+  176: ExceptionUnwind.currentException = (Object) 0x0000000000000000
+  180: IsolatedCompilationExceptionDispatch.pendingException = (Object) 0x0000000000000000
+  184: IsolatedCompileClient.currentClient = (Object) 0x0000000000000000
+  188: IsolatedCompileContext.currentContext = (Object) 0x0000000000000000
+  192: JNIObjectHandles.handles = (Object) 0x00000002839008e8
+    is an object of type com.oracle.svm.core.handles.ThreadLocalHandles
+  196: JNIThreadLocalPendingException.pendingException = (Object) 0x0000000000000000
+  200: JNIThreadLocalReferencedObjects.referencedObjectsListHead = (Object) 0x0000000000000000
+  204: JNIThreadOwnedMonitors.ownedMonitors = (Object) 0x0000000000000000
+  208: NoAllocationVerifier.openVerifiers = (Object) 0x000000028060d240
+    is an object of type com.oracle.svm.core.heap.NoAllocationVerifier
+  212: RecurringCallbackTimer.exception = (Object) 0x0000000000000000
+  216: ThreadingSupportImpl.activeTimer = (Object) 0x0000000000000000
+  220: ActionOnExitSafepointSupport.actionTL = (int) 0x00000000 (0)
+  224: ActionOnTransitionToJavaSupport.actionTL = (int) 0x00000000 (0)
+  228: ImplicitExceptions.implicitExceptionsAreFatal = (int) 0x00000001 (1)
+  232: StackOverflowCheckImpl.yellowZoneStateTL = (int) 0x7efefefe (2130640638)
+  236: StatusSupport.safepointBehaviorTL = (int) 0x00000001 (1)
+  240: ThreadingSupportImpl.currentPauseDepth = (int) 0x00000001 (1)
+  
+Java frame anchors for the failing thread 0x0000000131604a40:
+  No anchors
+  
+Stacktrace for the failing thread 0x0000000131604a40 (A=AOT compiled, J=JIT compiled, D=deoptimized, i=inlined):
+  A  SP 0x000000016f67a220 IP 0x0000000100907568 size=304   com.oracle.svm.core.genscavenge.remset.AlignedChunkRememberedSet.walkObjects(AlignedChunkRememberedSet.java)
+  i  SP 0x000000016f67a350 IP 0x00000001008e4b9c size=128   com.oracle.svm.core.genscavenge.remset.AlignedChunkRememberedSet.walkDirtyObjects(AlignedChunkRememberedSet.java:168)
+  i  SP 0x000000016f67a350 IP 0x00000001008e4b9c size=128   com.oracle.svm.core.genscavenge.remset.CardTableBasedRememberedSet.walkDirtyObjects(CardTableBasedRememberedSet.java:177)
+  A  SP 0x000000016f67a350 IP 0x00000001008e4b9c size=128   com.oracle.svm.core.genscavenge.GCImpl.blackenDirtyImageHeapChunkRoots(GCImpl.java:927)
+  A  SP 0x000000016f67a3d0 IP 0x00000001008e4db8 size=64    com.oracle.svm.core.genscavenge.GCImpl.blackenDirtyImageHeapRoots(GCImpl.java:903)
+  A  SP 0x000000016f67a410 IP 0x00000001008e50a8 size=64    com.oracle.svm.core.genscavenge.GCImpl.cheneyScanFromDirtyRoots(GCImpl.java:737)
+  A  SP 0x000000016f67a450 IP 0x00000001008e4fcc size=48    com.oracle.svm.core.genscavenge.GCImpl.cheneyScan(GCImpl.java:596)
+  A  SP 0x000000016f67a480 IP 0x00000001008e8918 size=96    com.oracle.svm.core.genscavenge.GCImpl.scavenge(GCImpl.java:496)
+  A  SP 0x000000016f67a4e0 IP 0x00000001008e5b78 size=96    com.oracle.svm.core.genscavenge.GCImpl.doCollectOnce(GCImpl.java:328)
+  A  SP 0x000000016f67a540 IP 0x00000001008e5a54 size=112   com.oracle.svm.core.genscavenge.GCImpl.doCollectImpl(GCImpl.java:295)
+  A  SP 0x000000016f67a5b0 IP 0x00000001008e5330 size=64    com.oracle.svm.core.genscavenge.GCImpl.collectImpl(GCImpl.java:266)
+  A  SP 0x000000016f67a5f0 IP 0x00000001008e5538 size=96    com.oracle.svm.core.genscavenge.GCImpl.collectOperation(GCImpl.java:242)
+  i  SP 0x000000016f67a650 IP 0x00000001008e41e0 size=64    com.oracle.svm.core.genscavenge.GCImpl$CollectionVMOperation.collect(GCImpl.java:1194)
+  A  SP 0x000000016f67a650 IP 0x00000001008e41e0 size=64    com.oracle.svm.core.genscavenge.GCImpl$CollectionVMOperation.operate(GCImpl.java:1175)
+  i  SP 0x000000016f67a690 IP 0x00000001009b10dc size=144   com.oracle.svm.core.thread.VMOperation.execute(VMOperation.java:110)
+  A  SP 0x000000016f67a690 IP 0x00000001009b10dc size=144   com.oracle.svm.core.thread.VMOperationControl$WorkQueues.drain(VMOperationControl.java:622)
+  A  SP 0x000000016f67a720 IP 0x00000001009b1804 size=112   com.oracle.svm.core.thread.VMOperationControl$WorkQueues.executeAllQueuedVMOperations(VMOperationControl.java:592)
+  A  SP 0x000000016f67a790 IP 0x00000001009b15dc size=80    com.oracle.svm.core.thread.VMOperationControl$WorkQueues.enqueueAndExecute(VMOperationControl.java:529)
+  i  SP 0x000000016f67a7e0 IP 0x00000001009a819c size=80    com.oracle.svm.core.thread.VMOperationControl.enqueue(VMOperationControl.java:320)
+  i  SP 0x000000016f67a7e0 IP 0x00000001009a819c size=80    com.oracle.svm.core.thread.VMOperationControl.enqueue(VMOperationControl.java:282)
+  A  SP 0x000000016f67a7e0 IP 0x00000001009a819c size=80    com.oracle.svm.core.thread.NativeVMOperation.enqueue(NativeVMOperation.java:49)
+  i  SP 0x000000016f67a830 IP 0x00000001008e5880 size=160   com.oracle.svm.core.genscavenge.GCImpl.enqueueCollectOperation(GCImpl.java:217)
+  A  SP 0x000000016f67a830 IP 0x00000001008e5880 size=160   com.oracle.svm.core.genscavenge.GCImpl.collectWithoutAllocating(GCImpl.java:196)
+  i  SP 0x000000016f67a8d0 IP 0x0000000100902c00 size=128   com.oracle.svm.core.genscavenge.GCImpl.maybeCollectOnAllocation(GCImpl.java:161)
+  A  SP 0x000000016f67a8d0 IP 0x0000000100902c00 size=128   com.oracle.svm.core.genscavenge.ThreadLocalAllocation.slowPathNewArrayLikeObject0(ThreadLocalAllocation.java:301)
+  i  SP 0x000000016f67a950 IP 0x0000000100902934 size=96    com.oracle.svm.core.genscavenge.ThreadLocalAllocation.slowPathNewArrayLikeObject(ThreadLocalAllocation.java:286)
+  A  SP 0x000000016f67a950 IP 0x0000000100902934 size=96    com.oracle.svm.core.genscavenge.ThreadLocalAllocation.slowPathNewArray(ThreadLocalAllocation.java:249)
+  A  SP 0x000000016f67a9b0 IP 0x000000010078a554 size=224   Allocate.run(Main.kt:12)
+  A  SP 0x000000016f67aa90 IP 0x000000010079a374 size=80    com.github.ajalt.clikt.core.CoreCliktCommandKt.parse(CoreCliktCommand.kt:107)
+  i  SP 0x000000016f67aae0 IP 0x000000010078bd74 size=80    com.github.ajalt.clikt.core.CoreCliktCommandKt.main(CoreCliktCommand.kt:78)
+  i  SP 0x000000016f67aae0 IP 0x000000010078bd74 size=80    com.github.ajalt.clikt.core.CoreCliktCommandKt.main(CoreCliktCommand.kt:90)
+  A  SP 0x000000016f67aae0 IP 0x000000010078bd74 size=80    RunCliKt.runCli(RunCli.kt:5)
+  A  SP 0x000000016f67ab30 IP 0x000000010078b5ac size=64    MainKt.main(Main.kt:22)
+  i  SP 0x000000016f67ab70 IP 0x00000001008ae170 size=64    java.lang.invoke.LambdaForm$DMH/sa346b79c.invokeStaticInit(LambdaForm$DMH)
+  i  SP 0x000000016f67ab70 IP 0x00000001008ae170 size=64    com.oracle.svm.core.JavaMainWrapper.invokeMain(JavaMainWrapper.java:182)
+  A  SP 0x000000016f67ab70 IP 0x00000001008ae170 size=64    com.oracle.svm.core.JavaMainWrapper.runCore0(JavaMainWrapper.java:241)
+  i  SP 0x000000016f67abb0 IP 0x00000001008dde94 size=304   com.oracle.svm.core.JavaMainWrapper.runCore(JavaMainWrapper.java:205)
+  i  SP 0x000000016f67abb0 IP 0x00000001008dde94 size=304   com.oracle.svm.core.JavaMainWrapper.doRun(JavaMainWrapper.java:308)
+  i  SP 0x000000016f67abb0 IP 0x00000001008dde94 size=304   com.oracle.svm.core.JavaMainWrapper.run(JavaMainWrapper.java:293)
+  A  SP 0x000000016f67abb0 IP 0x00000001008dde94 size=304   com.oracle.svm.core.code.IsolateEnterStub.JavaMainWrapper_run_5087f5482cc9a6abc971913ece43acb471d2631b(IsolateEnterStub.java:0)
+  
+Threads:
+  0x0000000132004280 STATUS_IN_SAFEPOINT (ALLOW_SAFEPOINT) "Reference Handler" - 0x000000028053d9a8, daemon, stack(0x000000016f680000,0x000000016f703000)
+  0x0000000131604a40 STATUS_IN_JAVA (PREVENT_VM_FROM_REACHING_SAFEPOINT) "main" - 0x000000028053da18, stack(0x000000016ee80000,0x000000016f67c000)
+  
+Thread 0x0000000132004280:
+  Frame anchors:
+    Anchor 0x000000016f702d60 LastJavaSP 0x000000016f702d40 LastJavaIP 0x00000001008fdc44
+    
+  Stacktrace:
+    A  SP 0x000000016f702d40 IP 0x00000001008fdc44 size=80    com.oracle.svm.core.genscavenge.HeapImpl.transitionToNativeThenAwaitPendingRefs(HeapImpl.java:545)
+    i  SP 0x000000016f702d90 IP 0x0000000100923c04 size=80    com.oracle.svm.core.genscavenge.HeapImpl.waitForPendingReferenceList(HeapImpl.java:534)
+    i  SP 0x000000016f702d90 IP 0x0000000100923c04 size=80    com.oracle.svm.core.genscavenge.HeapImpl.waitForReferencePendingList(HeapImpl.java:524)
+    A  SP 0x000000016f702d90 IP 0x0000000100923c04 size=80    com.oracle.svm.core.heap.ReferenceInternals.waitForPendingReferences(ReferenceInternals.java:164)
+    A  SP 0x000000016f702de0 IP 0x0000000100922e14 size=64    com.oracle.svm.core.heap.ReferenceHandlerThread.run(ReferenceHandlerThread.java:83)
+    i  SP 0x000000016f702e20 IP 0x0000000100acc6a0 size=48    java.lang.Thread.runWith(Thread.java:1596)
+    A  SP 0x000000016f702e20 IP 0x0000000100acc6a0 size=48    java.lang.Thread.run(Thread.java:1583)
+    A  SP 0x000000016f702e50 IP 0x00000001009ac148 size=64    com.oracle.svm.core.thread.PlatformThreads.threadStartRoutine(PlatformThreads.java:896)
+    A  SP 0x000000016f702e90 IP 0x00000001009abfd0 size=48    com.oracle.svm.core.thread.PlatformThreads.threadStartRoutine(PlatformThreads.java:872)
+    A  SP 0x000000016f702ec0 IP 0x00000001008de1e0 size=272   com.oracle.svm.core.code.IsolateEnterStub.PlatformThreads_threadStartRoutine_7ca06a92d37709d55cf0945cbea8bdcde7f70f0e(IsolateEnterStub.java:0)
+    
+VMOperation in progress: Garbage collection
+  Safepoint: true
+  QueuingThread: 0x0000000131604a40
+  ExecutingThread: 0x0000000131604a40
+  
+The 30 most recent VM operation status changes:
+  0.023s - Started Garbage collection (safepoint: true, queueingThread: 0x0000000131604a40, executingThread: 0x0000000131604a40, safepointId: 1)
+  
+VM mutexes:
+  mutex "RealLog.backTracePrinterMutex" is unlocked.
+  mutex "freeList" is unlocked.
+  mutex "mainVMOperationControlWorkQueue" is locked by thread 0x0000000131604a40
+  mutex "referencePendingList" is unlocked.
+  mutex "thread" is locked by thread 0x0000000131604a40
+  
+Build time information:
+  Version: Oracle GraalVM 21.0.9+7.1 (serial gc, compressed references), JDK 21.0.9+7-LTS
+  Platform: darwin/aarch64
+  Page size: 16384
+  Supports isolates: true
+  Container support: true
+  Object reference size: 4
+  CPU features used for AOT compiled code: FP, ASIMD
+  
+Runtime information:
+  Heap base: 0x0000000280000000
+  CPU cores (OS): 12
+  Memory: 65536M
+  Page size: 16384
+  VM uptime: 0.033s
+  Current timestamp: 1777984902944
+  AOT compiled code: 0x0000000100788000 - 0x0000000100f7d8ff
+  
+Command line: 'allocate' 
+
+Heap settings and statistics:
+  Reserved object header bits: 0b11111
+  Aligned chunk size: 524288
+  Large array threshold: 131072
+  Incremental collections: 0
+  Complete collections: 0
+  
+Heap usage:
+  Eden: 48.00M (48.00M in 96 aligned chunks, 0.00M in 0 unaligned chunks)
+  Survivor-1 To: 0.50M (0.50M in 1 aligned chunks, 0.00M in 0 unaligned chunks)
+  Old: 0.00M (0.00M in 0 aligned chunks, 0.00M in 0 unaligned chunks)
+  
+GC policy:
+  Name: adaptive
+  Max eden size: 11433148416
+  Max survivor size: 3816292352
+  Max young size: 11449925632
+  Max old size: 22900375552
+  Max heap size: 34350301184
+  
+Image heap boundaries:
+  ReadOnly Primitives: 0x0000000280080830 - 0x00000002802cb4d8
+  ReadOnly References: 0x00000002802cb4d8 - 0x00000002804096f8
+  ReadOnly Relocatables: 0x000000028040c000 - 0x0000000280484f18
+  Writable Primitives: 0x0000000280488000 - 0x000000028050b578
+  Writable References: 0x000000028050b578 - 0x000000028063ea40
+  Writable Huge: 0x0000000280680038 - 0x00000002806c77e8
+  ReadOnly Huge: 0x00000002806c8038 - 0x00000002808af190
+  
+Heap chunks: E=eden, S=survivor, O=old, F=free; A=aligned chunk, U=unaligned chunk; T=to space
+  |0x0000000280980000|0x0000000280980830, 0x00000002809808c0, 0x0000000280a00000|  0%|  E|A| |0
+  |0x0000000283880000|0x0000000283880830, 0x00000002838f2ac0, 0x0000000283900000| 89%|  E|A| |0
+  |0x0000000283800000|0x0000000283800830, 0x0000000283872ac0, 0x0000000283880000| 89%|  E|A| |0
+  |0x0000000283780000|0x0000000283780830, 0x00000002837f2ac0, 0x0000000283800000| 89%|  E|A| |0
+  |0x0000000283700000|0x0000000283700830, 0x0000000283772ac0, 0x0000000283780000| 89%|  E|A| |0
+  |0x0000000283680000|0x0000000283680830, 0x00000002836f2ac0, 0x0000000283700000| 89%|  E|A| |0
+  |0x0000000283600000|0x0000000283600830, 0x0000000283672ac0, 0x0000000283680000| 89%|  E|A| |0
+  |0x0000000283580000|0x0000000283580830, 0x00000002835f2ac0, 0x0000000283600000| 89%|  E|A| |0
+  |0x0000000283500000|0x0000000283500830, 0x0000000283572ac0, 0x0000000283580000| 89%|  E|A| |0
+  |0x0000000283480000|0x0000000283480830, 0x00000002834f2ac0, 0x0000000283500000| 89%|  E|A| |0
+  |0x0000000283400000|0x0000000283400830, 0x0000000283472ac0, 0x0000000283480000| 89%|  E|A| |0
+  |0x0000000283380000|0x0000000283380830, 0x00000002833f2ac0, 0x0000000283400000| 89%|  E|A| |0
+  |0x0000000283300000|0x0000000283300830, 0x0000000283372ac0, 0x0000000283380000| 89%|  E|A| |0
+  |0x0000000283280000|0x0000000283280830, 0x00000002832f2ac0, 0x0000000283300000| 89%|  E|A| |0
+  |0x0000000283200000|0x0000000283200830, 0x0000000283272ac0, 0x0000000283280000| 89%|  E|A| |0
+  |0x0000000283180000|0x0000000283180830, 0x00000002831f2ac0, 0x0000000283200000| 89%|  E|A| |0
+  |0x0000000283100000|0x0000000283100830, 0x0000000283172ac0, 0x0000000283180000| 89%|  E|A| |0
+  |0x0000000283080000|0x0000000283080830, 0x00000002830f2ac0, 0x0000000283100000| 89%|  E|A| |0
+  |0x0000000283000000|0x0000000283000830, 0x0000000283072ac0, 0x0000000283080000| 89%|  E|A| |0
+  |0x0000000282f80000|0x0000000282f80830, 0x0000000282ff2ac0, 0x0000000283000000| 89%|  E|A| |0
+  |0x0000000282f00000|0x0000000282f00830, 0x0000000282f72ac0, 0x0000000282f80000| 89%|  E|A| |0
+  |0x0000000282e80000|0x0000000282e80830, 0x0000000282ef2ac0, 0x0000000282f00000| 89%|  E|A| |0
+  |0x0000000282e00000|0x0000000282e00830, 0x0000000282e72ac0, 0x0000000282e80000| 89%|  E|A| |0
+  |0x0000000282d80000|0x0000000282d80830, 0x0000000282df2ac0, 0x0000000282e00000| 89%|  E|A| |0
+  |0x0000000282d00000|0x0000000282d00830, 0x0000000282d72ac0, 0x0000000282d80000| 89%|  E|A| |0
+  |0x0000000282c80000|0x0000000282c80830, 0x0000000282cf2ac0, 0x0000000282d00000| 89%|  E|A| |0
+  |0x0000000282c00000|0x0000000282c00830, 0x0000000282c72ac0, 0x0000000282c80000| 89%|  E|A| |0
+  |0x0000000282b80000|0x0000000282b80830, 0x0000000282bf2ac0, 0x0000000282c00000| 89%|  E|A| |0
+  |0x0000000282b00000|0x0000000282b00830, 0x0000000282b72ac0, 0x0000000282b80000| 89%|  E|A| |0
+  |0x0000000282a80000|0x0000000282a80830, 0x0000000282af2ac0, 0x0000000282b00000| 89%|  E|A| |0
+  |0x0000000282a00000|0x0000000282a00830, 0x0000000282a72ac0, 0x0000000282a80000| 89%|  E|A| |0
+  |0x0000000282980000|0x0000000282980830, 0x00000002829f2ac0, 0x0000000282a00000| 89%|  E|A| |0
+  |0x0000000282900000|0x0000000282900830, 0x0000000282972ac0, 0x0000000282980000| 89%|  E|A| |0
+  |0x0000000282880000|0x0000000282880830, 0x00000002828f2ac0, 0x0000000282900000| 89%|  E|A| |0
+  |0x0000000282800000|0x0000000282800830, 0x0000000282872ac0, 0x0000000282880000| 89%|  E|A| |0
+  |0x0000000282780000|0x0000000282780830, 0x00000002827f2ac0, 0x0000000282800000| 89%|  E|A| |0
+  |0x0000000282700000|0x0000000282700830, 0x0000000282772ac0, 0x0000000282780000| 89%|  E|A| |0
+  |0x0000000282680000|0x0000000282680830, 0x00000002826f2ac0, 0x0000000282700000| 89%|  E|A| |0
+  |0x0000000282600000|0x0000000282600830, 0x0000000282672ac0, 0x0000000282680000| 89%|  E|A| |0
+  |0x0000000282580000|0x0000000282580830, 0x00000002825f2ac0, 0x0000000282600000| 89%|  E|A| |0
+  |0x0000000282500000|0x0000000282500830, 0x0000000282572ac0, 0x0000000282580000| 89%|  E|A| |0
+  |0x0000000282480000|0x0000000282480830, 0x00000002824f2ac0, 0x0000000282500000| 89%|  E|A| |0
+  |0x0000000282400000|0x0000000282400830, 0x0000000282472ac0, 0x0000000282480000| 89%|  E|A| |0
+  |0x0000000282380000|0x0000000282380830, 0x00000002823f2ac0, 0x0000000282400000| 89%|  E|A| |0
+  |0x0000000282300000|0x0000000282300830, 0x0000000282372ac0, 0x0000000282380000| 89%|  E|A| |0
+  |0x0000000282280000|0x0000000282280830, 0x00000002822f2ac0, 0x0000000282300000| 89%|  E|A| |0
+  |0x0000000282200000|0x0000000282200830, 0x0000000282272ac0, 0x0000000282280000| 89%|  E|A| |0
+  |0x0000000282180000|0x0000000282180830, 0x00000002821f2ac0, 0x0000000282200000| 89%|  E|A| |0
+  |0x0000000282100000|0x0000000282100830, 0x0000000282172ac0, 0x0000000282180000| 89%|  E|A| |0
+  |0x0000000282080000|0x0000000282080830, 0x00000002820f2ac0, 0x0000000282100000| 89%|  E|A| |0
+  |0x0000000282000000|0x0000000282000830, 0x0000000282072ac0, 0x0000000282080000| 89%|  E|A| |0
+  |0x0000000281f80000|0x0000000281f80830, 0x0000000281ff2ac0, 0x0000000282000000| 89%|  E|A| |0
+  |0x0000000281f00000|0x0000000281f00830, 0x0000000281f72ac0, 0x0000000281f80000| 89%|  E|A| |0
+  |0x0000000281e80000|0x0000000281e80830, 0x0000000281ef2ac0, 0x0000000281f00000| 89%|  E|A| |0
+  |0x0000000281e00000|0x0000000281e00830, 0x0000000281e72ac0, 0x0000000281e80000| 89%|  E|A| |0
+  |0x0000000281d80000|0x0000000281d80830, 0x0000000281df2ac0, 0x0000000281e00000| 89%|  E|A| |0
+  |0x0000000281d00000|0x0000000281d00830, 0x0000000281d72ac0, 0x0000000281d80000| 89%|  E|A| |0
+  |0x0000000281c80000|0x0000000281c80830, 0x0000000281cf2ac0, 0x0000000281d00000| 89%|  E|A| |0
+  |0x0000000281c00000|0x0000000281c00830, 0x0000000281c72ac0, 0x0000000281c80000| 89%|  E|A| |0
+  |0x0000000281b80000|0x0000000281b80830, 0x0000000281bf2ac0, 0x0000000281c00000| 89%|  E|A| |0
+  |0x0000000281b00000|0x0000000281b00830, 0x0000000281b72ac0, 0x0000000281b80000| 89%|  E|A| |0
+  |0x0000000281a80000|0x0000000281a80830, 0x0000000281af2ac0, 0x0000000281b00000| 89%|  E|A| |0
+  |0x0000000281a00000|0x0000000281a00830, 0x0000000281a72ac0, 0x0000000281a80000| 89%|  E|A| |0
+  |0x0000000281980000|0x0000000281980830, 0x00000002819f2ac0, 0x0000000281a00000| 89%|  E|A| |0
+  |0x0000000281900000|0x0000000281900830, 0x0000000281972ac0, 0x0000000281980000| 89%|  E|A| |0
+  |0x0000000281880000|0x0000000281880830, 0x00000002818f2ac0, 0x0000000281900000| 89%|  E|A| |0
+  |0x0000000281800000|0x0000000281800830, 0x0000000281872ac0, 0x0000000281880000| 89%|  E|A| |0
+  |0x0000000281780000|0x0000000281780830, 0x00000002817f2ac0, 0x0000000281800000| 89%|  E|A| |0
+  |0x0000000281700000|0x0000000281700830, 0x0000000281772ac0, 0x0000000281780000| 89%|  E|A| |0
+  |0x0000000281680000|0x0000000281680830, 0x00000002816f2ac0, 0x0000000281700000| 89%|  E|A| |0
+  |0x0000000281600000|0x0000000281600830, 0x0000000281672ac0, 0x0000000281680000| 89%|  E|A| |0
+  |0x0000000281580000|0x0000000281580830, 0x00000002815f2ac0, 0x0000000281600000| 89%|  E|A| |0
+  |0x0000000281500000|0x0000000281500830, 0x0000000281572ac0, 0x0000000281580000| 89%|  E|A| |0
+  |0x0000000281480000|0x0000000281480830, 0x00000002814f2ac0, 0x0000000281500000| 89%|  E|A| |0
+  |0x0000000281400000|0x0000000281400830, 0x0000000281472ac0, 0x0000000281480000| 89%|  E|A| |0
+  |0x0000000281380000|0x0000000281380830, 0x00000002813f2ac0, 0x0000000281400000| 89%|  E|A| |0
+  |0x0000000281300000|0x0000000281300830, 0x0000000281372ac0, 0x0000000281380000| 89%|  E|A| |0
+  |0x0000000281280000|0x0000000281280830, 0x00000002812f2ac0, 0x0000000281300000| 89%|  E|A| |0
+  |0x0000000281200000|0x0000000281200830, 0x0000000281272ac0, 0x0000000281280000| 89%|  E|A| |0
+  |0x0000000281180000|0x0000000281180830, 0x00000002811f2ac0, 0x0000000281200000| 89%|  E|A| |0
+  |0x0000000281100000|0x0000000281100830, 0x0000000281172088, 0x0000000281180000| 89%|  E|A| |0
+  |0x0000000281080000|0x0000000281080830, 0x00000002810f1d68, 0x0000000281100000| 88%|  E|A| |0
+  |0x0000000281000000|0x0000000281000830, 0x0000000281071be0, 0x0000000281080000| 88%|  E|A| |0
+  |0x0000000280f80000|0x0000000280f80830, 0x0000000280ff1a58, 0x0000000281000000| 88%|  E|A| |0
+  |0x0000000280f00000|0x0000000280f00830, 0x0000000280f718d0, 0x0000000280f80000| 88%|  E|A| |0
+  |0x0000000280e80000|0x0000000280e80830, 0x0000000280ef1748, 0x0000000280f00000| 88%|  E|A| |0
+  |0x0000000280e00000|0x0000000280e00830, 0x0000000280e715c0, 0x0000000280e80000| 88%|  E|A| |0
+  |0x0000000280d80000|0x0000000280d80830, 0x0000000280df1438, 0x0000000280e00000| 88%|  E|A| |0
+  |0x0000000280d00000|0x0000000280d00830, 0x0000000280d712b0, 0x0000000280d80000| 88%|  E|A| |0
+  |0x0000000280c80000|0x0000000280c80830, 0x0000000280cf1128, 0x0000000280d00000| 88%|  E|A| |0
+  |0x0000000280c00000|0x0000000280c00830, 0x0000000280c70fa0, 0x0000000280c80000| 88%|  E|A| |0
+  |0x0000000280b80000|0x0000000280b80830, 0x0000000280bf0e18, 0x0000000280c00000| 88%|  E|A| |0
+  |0x0000000280b00000|0x0000000280b00830, 0x0000000280b70c90, 0x0000000280b80000| 88%|  E|A| |0
+  |0x0000000280a80000|0x0000000280a80830, 0x0000000280af0b08, 0x0000000280b00000| 87%|  E|A| |0
+  |0x0000000280a00000|0x0000000280a00830, 0x0000000280a76d50, 0x0000000280a80000| 92%|  E|A| |0
+  |0x0000000280900000|0x0000000280900830, 0x000000028097ffd8, 0x0000000280980000| 99%|  E|A| |0
+  |0x0000000283900000|0x0000000283900830, 0x0000000283900af8, 0x0000000283980000|  0%| S1|A|T|0
+  
+Segfault detected, aborting process. Use '-XX:-InstallSegfaultHandler' to disable the segfault handler at run time and create a core dump instead. Rebuild with '-R:-InstallSegfaultHandler' to disable the handler permanently at build time.
+
